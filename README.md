@@ -1,5 +1,3 @@
-# 🎮 Tiny Tycoon Toy Store 🧸
-
 A fun, kid-friendly cash register app with a working barcode scanner!
 
 ## Features ✨
