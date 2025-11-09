@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Tiny Tycoon Toy Store 🧸</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen transition-colors duration-300" id="body">
+    <!-- Fun Header -->
+    <div class="header-gradient py-6 px-4 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-white text-center fun-text">
+                🎮 Tiny Tycoon Toy Store 🧸
+            </h1>
+            <p class="text-center text-white text-lg mt-2">Scan, Beep, and Play!</p>
+        </div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Cash Register Section -->
+            <div class="card-fun shadow-2xl p-6 bg-gradient-to-br from-yellow-300 to-orange-300">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-4xl">🏪</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Cash Register</h2>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-6 mb-4 shadow-inner">
+                    <div class="receipt-screen rounded-2xl p-4 mb-2 min-h-24" id="receipt">
+                        <p class="text-gray-600 text-sm font-bold">💵 YOUR TOTAL 💵</p>
+                        <p class="text-right text-4xl font-bold text-green-600" id="display">$0.00</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-4 gap-3">
+                    <button onclick="appendToDisplay('7')" class="btn-number-fun">7</button>
+                    <button onclick="appendToDisplay('8')" class="btn-number-fun">8</button>
+                    <button onclick="appendToDisplay('9')" class="btn-number-fun">9</button>
+                    <button onclick="clearDisplay()" class="btn-clear-fun">CLEAR</button>
+                    
+                    <button onclick="appendToDisplay('4')" class="btn-number-fun">4</button>
+                    <button onclick="appendToDisplay('5')" class="btn-number-fun">5</button>
+                    <button onclick="appendToDisplay('6')" class="btn-number-fun">6</button>
+                    <button onclick="appendToDisplay('+')" class="btn-operation-fun">➕</button>
+                    
+                    <button onclick="appendToDisplay('1')" class="btn-number-fun">1</button>
+                    <button onclick="appendToDisplay('2')" class="btn-number-fun">2</button>
+                    <button onclick="appendToDisplay('3')" class="btn-number-fun">3</button>
+                    <button onclick="appendToDisplay('-')" class="btn-operation-fun">➖</button>
+                    
+                    <button onclick="appendToDisplay('0')" class="btn-number-fun col-span-2">0</button>
+                    <button onclick="calculate()" class="btn-equals-fun col-span-2">= GO!</button>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <button onclick="quickAdd(1)" class="btn-quick">+ $1 🪙</button>
+                    <button onclick="quickAdd(5)" class="btn-quick">+ $5 💵</button>
+                </div>
+            </div>
+
+            <!-- Scanner Section -->
+            <div class="card-fun shadow-2xl p-6 bg-gradient-to-br from-pink-300 to-purple-300">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-4xl">📸</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Magic Scanner</h2>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-6 shadow-inner">
+                    <!-- Camera Preview -->
+                    <div id="camera-container" class="hidden mb-4">
+                        <div id="reader" class="rounded-2xl overflow-hidden"></div>
+                        <button onclick="stopScanner()" class="btn-stop mt-3 w-full">
+                            Stop Camera 🛑
+                        </button>
+                    </div>
+
+                    <!-- Scanner Placeholder -->
+                    <div id="scanner-placeholder" class="flex flex-col items-center justify-center py-8">
+                        <div class="relative mb-6">
+                            <div class="scanner-frame rounded-3xl flex items-center justify-center p-8 bg-gradient-to-br from-blue-100 to-purple-100">
+                                <span class="text-8xl">📦</span>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <button onclick="startScanner()" class="btn-scan-fun">
+                            🎥 Start Camera Scanner
+                        </button>
+                        <p class="text-sm text-gray-700 mt-4 text-center font-bold">
+                            Or scan toy barcodes to add them!
+                        </p>
+                    </div>
+
+                    <!-- Quick Add Toys -->
+                    <div class="mt-6">
+                        <p class="font-bold text-center text-gray-700 mb-3">Quick Add Toys 🎁</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="addToy('🧸 Teddy Bear', 9.99)" class="btn-toy">
+                                🧸 Bear<br>$9.99
+                            </button>
+                            <button onclick="addToy('🚗 Race Car', 12.99)" class="btn-toy">
+                                🚗 Car<br>$12.99
+                            </button>
+                            <button onclick="addToy('🎨 Art Set', 15.99)" class="btn-toy">
+                                🎨 Art<br>$15.99
+                            </button>
+                            <button onclick="addToy('🦖 Dinosaur', 8.99)" class="btn-toy">
+                                🦖 Dino<br>$8.99
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="last-scanned" class="mt-4 bg-white rounded-2xl p-4 text-center hidden">
+                    <p class="text-sm text-gray-600">Last Scanned:</p>
+                    <p class="text-lg font-bold text-purple-600" id="scanned-item"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Printer -->
+        <div class="mt-8 card-fun shadow-2xl p-6 bg-gradient-to-br from-green-300 to-blue-300">
+            <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl">🧾</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Your Receipt</h2>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="printReceipt()" class="btn-print-fun">
+                        🖨️ Print
+                    </button>
+                    <button onclick="clearReceipt()" class="btn-clear-receipt">
+                        🗑️ Clear All
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow-inner receipt-paper" id="fullReceipt">
+                <p class="text-center font-bold text-2xl text-purple-600">★ TINY TYCOON TOY STORE ★</p>
+                <p class="text-center text-sm">🏪 123 Play Street, Toyland 🎪</p>
+                <p class="text-center text-sm">════════════════════════</p>
+                <div id="receiptItems" class="my-4 min-h-[100px]">
+                    <p class="text-center text-gray-400 italic">No items yet... Start scanning! 🎯</p>
+                </div>
+                <p class="text-center text-sm">════════════════════════</p>
+                <p class="text-right font-bold text-3xl text-green-600 mt-2">TOTAL: $<span id="receiptTotal">0.00</span></p>
+                <p class="text-center text-xs mt-4 text-purple-600 font-bold">⭐ THANK YOU FOR PLAYING! ⭐</p>
+                <p class="text-center text-xs text-gray-500">Come back soon! 🎈</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fun Footer -->
+    <div class="text-center py-8 text-gray-600">
+        <p class="text-2xl">Made with 💖 for awesome kids!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
